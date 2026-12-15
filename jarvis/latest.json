@@ -1,8 +1,8 @@
 {
-  "file": "WoojinJarvis_2.0.2.exe.gz",
-  "notes": "업데이트 뒤 알림, 실패하면 옛 버전으로 되돌리기",
-  "sha256": "4d2a7837300f2035d5d899cbdcf72c470738cf14b6f8c3f78edae84a8501d902",
-  "sig": "tG6QYr3lt3XA3u1T2bR6f+B+Lz+/dOSeXHuKAZflf4igTMjmre2FXcGu3LLbv4i7YwJlFsJZv2tAtxOPNxzQBA==",
-  "size": 18164736,
-  "version": "2.0.2"
+  "file": "WoojinJarvis_2.1.0.exe.gz",
+  "notes": "상세페이지 9단 구도(문 색 8가지 합성), Claude 없이도 학습, 시작 버튼 한 번에 영상까지",
+  "sha256": "532484f5d28c78a41c57a3ce5ff2ffb525bb0737d47c5889b3cbbc7f872cec96",
+  "sig": "WhFX2uzVWn0KYKe3rhgA5HQHYqX+rkHo58+9V5UJ/Md8dedIniIumJYOnk2MDzTfc8jThEyU7yiYpsvUyI4gBA==",
+  "size": 18262528,
+  "version": "2.1.0"
 }
