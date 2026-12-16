@@ -1,8 +1,8 @@
 {
-  "file": "WoojinJarvis_2.3.0.exe.gz",
-  "notes": "문에 실제로 단 정면 사진·레버 내리는 모습(정면 사진 또는 제미나이 AI), 사진 두 장이면 정면을 자동으로 골라요",
-  "sha256": "1c6f7c7112c4350bb96398d3fc5d266a743e88e573847f2636f3e1f4757b5d9f",
-  "sig": "MCCNTwE/CLpG1yNEQEM7cIWEagcfKQRLCVPbAfSazJHK1qhwXlh15eny3ZBfVNaiEulkliTq0HAlD7pXxJKaCA==",
-  "size": 18362368,
-  "version": "2.3.0"
+  "file": "WoojinJarvis_2.4.0.exe.gz",
+  "notes": "옵션을 사진으로 고르기, 부품이 끼워지는 4단계 3D 조립",
+  "sha256": "699e6b896b7e90989aa18dcfab0292c10919c9a72a946cbbadbfd0d5f905e568",
+  "sig": "OL9FVzOGrP9XCMBxOvKvc+dGtTpBH/CzkSLk9t7+9/6l3UJmSuSxSczUBo/WHHVLM58d+VDPHUNkK46l0OBEAg==",
+  "size": 18405888,
+  "version": "2.4.0"
 }
