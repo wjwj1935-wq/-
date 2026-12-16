@@ -1,8 +1,8 @@
 {
-  "file": "WoojinJarvis_2.2.0.exe.gz",
-  "notes": "더 쉬워진 카드(사진에서 눌러 고르기), 흰 제품 오리기 개선, 확대 3컷 자동 선택",
-  "sha256": "669a806e29eccc27503eb1fb8f76ef9599f1714b832d12682e719e88796e6166",
-  "sig": "6XnQ/rvlddboQfSWke1VVIBiBlfY3mpMtxloUmZUaQTfat5D/88Cr9PxX7sAWsxRWg7qYR5VixZWGq8hgUcBAw==",
-  "size": 18307584,
-  "version": "2.2.0"
+  "file": "WoojinJarvis_2.3.0.exe.gz",
+  "notes": "문에 실제로 단 정면 사진·레버 내리는 모습(정면 사진 또는 제미나이 AI), 사진 두 장이면 정면을 자동으로 골라요",
+  "sha256": "1c6f7c7112c4350bb96398d3fc5d266a743e88e573847f2636f3e1f4757b5d9f",
+  "sig": "MCCNTwE/CLpG1yNEQEM7cIWEagcfKQRLCVPbAfSazJHK1qhwXlh15eny3ZBfVNaiEulkliTq0HAlD7pXxJKaCA==",
+  "size": 18362368,
+  "version": "2.3.0"
 }
