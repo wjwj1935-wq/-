@@ -1,8 +1,8 @@
 {
-  "file": "WoojinJarvis_2.4.1.exe.gz",
-  "notes": "비스듬한 사진을 정면으로 잘못 알아 문에 다는 문제 고침, 마켓 추가 사진에 문에 단 사진 넣기",
-  "sha256": "6fd0ec0f86d84fea1f7cdffc9fdbcd5b6f0c72eb908d6582f85aac339d7547c6",
-  "sig": "VuMeCtjaE+GVzWxJinR8RmGGbULn9ifSNE8AgpQ8pzChjQoziM/8n+RXbF2FxsjnF7yli570bXTGJaP/hiaKBw==",
-  "size": 18406912,
-  "version": "2.4.1"
+  "file": "WoojinJarvis_2.5.0.exe.gz",
+  "notes": "구성품 그림, 미는 문·당기는 문, 안쪽 잠금 안내(카드에서 눌러 고르기)",
+  "sha256": "512f7a4dfde65192fcfbd4059fd4fbcbb68ed99bdc9295c73aacd5535d6f4aa0",
+  "sig": "wFOhGVuw9gusLYvIj2090YWyAj0DnOjvk+2wBkEklhoXP8igF9x3RPNZ5ycqlb9QIa6bvS+sJUimrTZWdiVXDA==",
+  "size": 18423296,
+  "version": "2.5.0"
 }
