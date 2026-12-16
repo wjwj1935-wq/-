@@ -1,8 +1,8 @@
 {
-  "file": "WoojinJarvis_2.1.0.exe.gz",
-  "notes": "상세페이지 9단 구도(문 색 8가지 합성), Claude 없이도 학습, 시작 버튼 한 번에 영상까지",
-  "sha256": "532484f5d28c78a41c57a3ce5ff2ffb525bb0737d47c5889b3cbbc7f872cec96",
-  "sig": "WhFX2uzVWn0KYKe3rhgA5HQHYqX+rkHo58+9V5UJ/Md8dedIniIumJYOnk2MDzTfc8jThEyU7yiYpsvUyI4gBA==",
-  "size": 18262528,
-  "version": "2.1.0"
+  "file": "WoojinJarvis_2.2.0.exe.gz",
+  "notes": "더 쉬워진 카드(사진에서 눌러 고르기), 흰 제품 오리기 개선, 확대 3컷 자동 선택",
+  "sha256": "669a806e29eccc27503eb1fb8f76ef9599f1714b832d12682e719e88796e6166",
+  "sig": "6XnQ/rvlddboQfSWke1VVIBiBlfY3mpMtxloUmZUaQTfat5D/88Cr9PxX7sAWsxRWg7qYR5VixZWGq8hgUcBAw==",
+  "size": 18307584,
+  "version": "2.2.0"
 }
