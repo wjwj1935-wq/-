@@ -218,6 +218,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pg *{box-sizing:border-box}
 .pg .sec{position:relative;padding:92px 62px}
 .pg .soft{background:var(--pg-soft)}
+.pg .sec.soft+.sec.soft:not(.gp2){padding-top:46px}   /* v112: 확대 구역 바로 뒤에 설치 안내가 이어질 때 같은 바탕이 너무 길게 비지 않게 */
 .pg .white{background:#fff}
 .pg .head{text-align:center}
 .pg .eyebrow{font-size:22px;font-weight:700;letter-spacing:.16em;color:var(--pg-blue)}
@@ -432,7 +433,7 @@ const setP=(p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],S)[l]=
 /* v75 (2026-11-07): 쇼핑몰에 올리기 창 맨 위에 '자동으로 올리지는 않아요' 안내를 크게 두고, 직접 입력해야 하는 항목(카테고리·판매가·옵션·상품주요정보·상품정보제공고시·배송·A/S·태그) 체크리스트를 창과 올리는 순서 글에 넣음 */
 /* v74 (2026-11-07): 머리글에 '쇼핑몰에 올리기' 단추와 창을 더함 — 네이버 쇼핑용 대표 이미지(정사각 1000×1000)·추가 이미지·상세페이지 조각(가로 860)·올리는 순서 글을 zip으로 만듦(쿠팡·11번가·옥션·지마켓은 나중에) */
 /* v73 (2026-11-07): 영상 자동 등록 창에 Make 연결(자동화 주소)로 인스타그램 릴스·페이스북·유튜브에 보내기, 영상 용량 '작게'(자동 등록용) 선택을 더함 */
-const PW=860,LS='wj-dp-v3',VER=111,SITE='https://wjwj1935-wq.github.io/-/';
+const PW=860,LS='wj-dp-v3',VER=112,SITE='https://wjwj1935-wq.github.io/-/';
 {const vt=document.getElementById('verTag');if(vt)vt.textContent=VER;}   // v105: 화면 위의 버전 숫자는 VER을 따라가요(예전에는 99로 글자가 고정돼 있어서 새 버전이어도 99로 보였어요)
 
 /* ============ 고정 내용 ============ */
@@ -1395,13 +1396,19 @@ function renderPage(ex){
       +(it.body||!ex?'<p'+J('zoom.items.'+i+'.body')+'>'+T('zoom.items.'+i+'.body',it.body,{req:1,ph:'설명 글'})+'</p>':'')+'</div>';
   }).join('');
   out.push('<section class="sec soft" data-slice="03_확대">'+head('zoom')+zi+'</section>');
-  // 4 문 색상
+  // 6 설치 안내 · 7 질문 · 8 구매 전 확인 · 9 마지막
+  out.push(guideBlock(ex,J,T));
+  let colorsOn=false;
+  // 4 우리 집 문 고르기(v112: 설치 안내 다음, 질문 앞으로 옮겼어요 — 시작→걱정→가까이→설치→문 고르기→마지막 확인→클리어)
   const cells=S.colors.items.map((it,i)=>{
     if(ex&&!hasPhoto(it.photo))return '';
     return '<figure class="cell">'+box(it.photo,356,356,{cls:'r20',jump:'colors.items.'+i+'.photo',ex,hint:(it.label||'문 색상')+' (1:1)'})+'<figcaption'+J('colors.items.'+i+'.label')+'>'+T('colors.items.'+i+'.label',it.label,{req:1,ph:'이름'})+'</figcaption></figure>';
   }).join('');
-  if(!ex||S.colors.items.some(it=>hasPhoto(it.photo)))out.push('<section class="sec white" data-slice="04_문색상">'+head('colors')+'<div class="cgrid">'+cells+'</div>'+(S.colors.note?'<p class="note"'+J('colors.note')+'>'+nl(S.colors.note)+'</p>':'')+'</section>');
-  // 5 회사 소개
+  if(!ex||S.colors.items.some(it=>hasPhoto(it.photo))){colorsOn=true;out.push('<section class="sec white" data-slice="04_문색상">'+head('colors')+'<div class="cgrid">'+cells+'</div>'+(S.colors.note?'<p class="note"'+J('colors.note')+'>'+nl(S.colors.note)+'</p>':'')+'</section>');}
+  out.push('<section class="sec soft" data-slice="07_질문"'+(colorsOn?'':' style="padding-top:0"')+'><div class="head"><div class="eyebrow"'+J('faq.eyebrow')+'>'+esc(S.faq.eyebrow)+'</div><h2'+J('faq.title')+'>'+T('faq.title',S.faq.title,{req:1,ph:'제목'})+'</h2></div>'
+    +S.faq.items.map((q,i)=>(ex&&!q.q.trim())?'':'<div class="qa"><div class="q"><i>Q</i><span'+J('faq.items.'+i+'.q')+'>'+T('faq.items.'+i+'.q',q.q,{req:1,ph:'질문'})+'</span></div><div class="a"'+J('faq.items.'+i+'.a')+'>'+T('faq.items.'+i+'.a',faqAns(q),{req:1,ph:'답'})+'</div></div>').join('')+'</section>');
+  out.push('<section class="nt white" data-slice="08_구매전확인"><h3'+J('notice.title')+'>'+esc(S.notice.title)+'</h3><ul>'+S.notice.items.map((s,i)=>(ex&&!String(s).trim())?'':'<li'+J('notice.items.'+i)+'>'+T('notice.items.'+i,s,{req:1,ph:'안내 글'})+'</li>').join('')+'</ul></section>');
+  // 5 회사 소개(v112: 마지막 확인 뒤, 클리어 직전으로 옮겼어요)
   const stats=A.stats.map((s,i)=>'<div class="stat"><b'+J('about.stats.'+i+'.v')+'>'+T('about.stats.'+i+'.v',s.v,{req:1,ph:'숫자'})+'</b><span'+J('about.stats.'+i+'.l')+'>'+T('about.stats.'+i+'.l',s.l,{req:1,ph:'이름'})+'</span></div>').join('');
   const pats=A.patents.map((p,i)=>{if(ex&&!p.no.trim()&&!p.title.trim())return '';const b='about.patents.'+i+'.';
     return '<div class="pat"><div class="pt"><div class="no">특허 제 <span'+J(b+'no')+'>'+T(b+'no',p.no,{req:1,ph:'특허 번호'})+'</span> 호</div><div class="nm"'+J(b+'title')+'>'+T(b+'title',p.title,{req:1,ph:'특허 이름'})+'</div>'+(p.meta||!ex?'<div class="mt"'+J(b+'meta')+'>'+(p.meta?nl(p.meta):'<span class="need">등록일·권리자 (선택)</span>')+'</div>':'')+'</div><div class="seal"'+J(b+'badge')+'>'+nl(p.badge||'등록\n완료')+'</div></div>';}).join('');
@@ -1415,11 +1422,6 @@ function renderPage(ex){
     +(tls?'<h3 class="sb"'+J('about.tlTitle')+'>'+esc(A.tlTitle)+'</h3>'+tls:'')
     +(A.foot?'<div class="foot"'+J('about.foot')+'>'+nl(A.foot)+'</div>':'')+(A.note?'<p class="fn"'+J('about.note')+'>'+nl(A.note)+'</p>':'')+'</section>');
   out.push(trustBlock(ex,J,T));   // 5-2 믿을 수 있는 회사
-  // 6 설치 안내 · 7 질문 · 8 구매 전 확인 · 9 마지막
-  out.push(guideBlock(ex,J,T));
-  out.push('<section class="sec soft" data-slice="07_질문" style="padding-top:0"><div class="head"><div class="eyebrow"'+J('faq.eyebrow')+'>'+esc(S.faq.eyebrow)+'</div><h2'+J('faq.title')+'>'+T('faq.title',S.faq.title,{req:1,ph:'제목'})+'</h2></div>'
-    +S.faq.items.map((q,i)=>(ex&&!q.q.trim())?'':'<div class="qa"><div class="q"><i>Q</i><span'+J('faq.items.'+i+'.q')+'>'+T('faq.items.'+i+'.q',q.q,{req:1,ph:'질문'})+'</span></div><div class="a"'+J('faq.items.'+i+'.a')+'>'+T('faq.items.'+i+'.a',faqAns(q),{req:1,ph:'답'})+'</div></div>').join('')+'</section>');
-  out.push('<section class="nt white" data-slice="08_구매전확인"><h3'+J('notice.title')+'>'+esc(S.notice.title)+'</h3><ul>'+S.notice.items.map((s,i)=>(ex&&!String(s).trim())?'':'<li'+J('notice.items.'+i)+'>'+T('notice.items.'+i,s,{req:1,ph:'안내 글'})+'</li>').join('')+'</ul></section>');
   out.push('<section class="cta" data-slice="09_마지막"><h2'+J('cta.title')+'>'+T('cta.title',S.cta.title,{req:1,ph:'마지막 제목'})+'</h2>'+(S.cta.sub||!ex?'<p'+J('cta.sub')+'>'+T('cta.sub',S.cta.sub,{req:1,ph:'마지막 글'})+'</p>':'')+heroChips('cta')+'</section>');
   return out.join('');
 }
