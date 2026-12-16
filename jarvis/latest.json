@@ -1,8 +1,8 @@
 {
-  "file": "WoojinJarvis_2.5.0.exe.gz",
-  "notes": "구성품 그림, 미는 문·당기는 문, 안쪽 잠금 안내(카드에서 눌러 고르기)",
-  "sha256": "512f7a4dfde65192fcfbd4059fd4fbcbb68ed99bdc9295c73aacd5535d6f4aa0",
-  "sig": "wFOhGVuw9gusLYvIj2090YWyAj0DnOjvk+2wBkEklhoXP8igF9x3RPNZ5ycqlb9QIa6bvS+sJUimrTZWdiVXDA==",
-  "size": 18423296,
-  "version": "2.5.0"
+  "file": "WoojinJarvis_2.6.0.exe.gz",
+  "notes": "제품마다 판매 전략을 스스로 짜요: 누가 사나, 걱정 순서, 검색어, 상품명, 광고 문구, 영상 순서. 상세페이지 순서도 판매 논리대로(첫 화면 문에 단 모습, 우리 집 문에 맞나요 장면 추가).",
+  "sha256": "278323f0ffa0647fdf0a4ea62cbb8f4b7fb2b56e5c61dd6b5ad6ba86447301d5",
+  "sig": "q7AOizbH/6zpRIBT6tp6aoL4YNYlT267+G7lC5J1MwiMd0ggOPbeyjJTJQ4xlgYfwrHovJqU4SXUVhumvRfrCA==",
+  "size": 18472960,
+  "version": "2.6.0"
 }
