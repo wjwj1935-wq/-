@@ -433,7 +433,7 @@ const setP=(p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],S)[l]=
 /* v75 (2026-11-07): 쇼핑몰에 올리기 창 맨 위에 '자동으로 올리지는 않아요' 안내를 크게 두고, 직접 입력해야 하는 항목(카테고리·판매가·옵션·상품주요정보·상품정보제공고시·배송·A/S·태그) 체크리스트를 창과 올리는 순서 글에 넣음 */
 /* v74 (2026-11-07): 머리글에 '쇼핑몰에 올리기' 단추와 창을 더함 — 네이버 쇼핑용 대표 이미지(정사각 1000×1000)·추가 이미지·상세페이지 조각(가로 860)·올리는 순서 글을 zip으로 만듦(쿠팡·11번가·옥션·지마켓은 나중에) */
 /* v73 (2026-11-07): 영상 자동 등록 창에 Make 연결(자동화 주소)로 인스타그램 릴스·페이스북·유튜브에 보내기, 영상 용량 '작게'(자동 등록용) 선택을 더함 */
-const PW=860,LS='wj-dp-v3',VER=112,SITE='https://wjwj1935-wq.github.io/-/';
+const PW=860,LS='wj-dp-v3',VER=113,SITE='https://wjwj1935-wq.github.io/-/';
 {const vt=document.getElementById('verTag');if(vt)vt.textContent=VER;}   // v105: 화면 위의 버전 숫자는 VER을 따라가요(예전에는 99로 글자가 고정돼 있어서 새 버전이어도 99로 보였어요)
 
 /* ============ 고정 내용 ============ */
@@ -506,7 +506,7 @@ const COLOR_DEF=[
   ['아이보리 도어','아이보리색 실내 문','panel','s',0],['베이지 도어','베이지색 실내 문','panel','l',0],
   ['차콜 도어','짙은 차콜 회색 실내 문','groove','f',0],['오크 도어','밝은 오크 우드 결의 실내 문','seam','s',0],
   ['체리 도어','붉은 갈색 체리 우드 결의 실내 문','seam','l',0],['사용 컷','흰색 실내 문에서 한 손으로 레버를 잡아 내리는 장면(손만 보이고 얼굴은 없음)','groove','f',0]];
-const LITE=['화이트 도어','월넛 우드 도어','라이트 그레이 도어','블랙 도어','사용 컷'];   // 비용 절약용 5칸
+const LITE=['화이트 도어','월넛 우드 도어','라이트 그레이 도어','블랙 도어','체리 도어','사용 컷'];   // 비용 절약용 6칸(v113: 점검표 5색 화이트·우드·블랙·그레이·체리 + 사용 컷)
 const mkColor=([label,scene,door,view,flip])=>({label,scene,door,view,flip:!!flip,photo:null});
 const CAMS={
   f:'문 앞쪽에서 찍은 구도. 문과 거의 마주 보되 아주 살짝만 비스듬히. 손잡이 전체가 한눈에 보이게',
@@ -1678,7 +1678,7 @@ function p3(){
         +'<label class="chk">레버 방향 <select data-dir="'+j.i+'"><option value="L"'+(it.flip?'':' selected')+'>왼쪽으로</option><option value="R"'+(it.flip?' selected':'')+'>오른쪽으로</option></select></label></div>':'')
       +'</div><details><summary class="aitag">지시문 보기</summary><pre data-j="'+idx+'">'+esc(promptOf(j))+'</pre></details></div>';
   }).join('');
-  return '<label class="f"><span>문 색상 칸 구성 (구글 이미지 장수가 달라져요)</span><select id="colorMode"><option value="full"'+(cm==='full'?' selected':'')+'>10칸 · 참고 페이지와 같은 구성</option><option value="lite"'+(cm==='lite'?' selected':'')+'>5칸 · 비용 절약 (화이트, 월넛, 라이트 그레이, 블랙, 사용 컷)</option></select></label>'
+  return '<label class="f"><span>문 색상 칸 구성 (구글 이미지 장수가 달라져요)</span><select id="colorMode"><option value="full"'+(cm==='full'?' selected':'')+'>10칸 · 참고 페이지와 같은 구성</option><option value="lite"'+(cm==='lite'?' selected':'')+'>6칸 · 비용 절약 (화이트, 월넛, 라이트 그레이, 블랙, 체리, 사용 컷)</option></select></label>'
     +'<label class="f"><span>문 색상 사진 만드는 방식</span><select id="colorGen">'
       +[['base','기준 사진 1장 확정 → 문 색만 바꾸기 (추천 · 손잡이가 모든 칸에서 같아요)'],['each','한 칸씩 새로 그리기 (칸마다 손잡이가 달라질 수 있어요)'],['sheet','시트 한 장으로 (가장 싸지만 칸마다 손잡이가 달라질 수 있어요)'],['comp','실물 합성 — 문은 AI가 그리고 제품은 실제 사진을 오려 붙임 (제품 모양이 그대로 · 정면만 · 실험)']].map(o=>'<option value="'+o[0]+'"'+(genMode()===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>'
     +(genMode()==='base'?'<p class="hint"><b>순서:</b> ① 기준 설치 사진 1장을 만들고(또는 문에 단 실제 사진을 넣고) ② 실물과 같은지 보고 <b>확정</b>을 누르면 ③ 나머지 문 색상은 그 사진에서 <b>문 색만</b> 바꿔서 만들어요. 확정 전에는 나머지 칸에 돈을 쓰지 않아요.'+(G.modelEdit?' 문 색 바꾸기는 값싼 모델('+esc(G.modelEdit)+')로 해요.':'')+'</p>':'')
@@ -3209,7 +3209,7 @@ function gAsk(list,opts){                      // 돈이 드는 일은 한 번 �
   G.pending=list;G.pendingOpts=opts||null;$('#gWhy').textContent=nImgs(list)+'장을 만들어요('+mNote(list,opts&&opts.model)+'). 만들 때마다 구글 요금이 들 수 있어요.'+estJobs(list,opts&&opts.model)+(((opts&&opts.model)||G.model)!==G.modelHi?fixNote(list.length):'')+carefulNote(list,opts)+dirNote()+' 계속할까요?';$('#gConfirm').hidden=false;
 }
 
-/* 색상 칸 구성: 10칸(기본) / 5칸(비용 절약) */
+/* 색상 칸 구성: 10칸(기본) / 6칸(비용 절약) */
 function colorMode(){return S.colors.items.some(it=>COLOR_DEF.some(d=>d[0]===it.label&&!LITE.includes(d[0])))?'full':'lite';}
 function setColorMode(m){
   const cur=S.colors.items,by=new Map(cur.map(it=>[it.label,it]));let kept=0;
@@ -4730,7 +4730,7 @@ const CHANGE={
   useAI(t){UI.useAI=t.checked;},useChk(t){UI.check=t.checked;},useFix(t){UI.autoFix=t.checked;},lvLock(t){if(S.lvDir){S.lvDir.locked=t.checked;S.lvDir.auto=!t.checked;}renderSide();refresh();},flipOk(t){S.flipOk=t.checked;persist();},m3dUse(t){S.model3dUse=t.checked;REF={sig:'',val:null};persist();},useSlow(t){UI.careful=t.checked;try{localStorage.setItem('wj-slow',t.checked?'1':'0');}catch(e){}renderSide();},useClear(t){UI.clearOnNew=t.checked;},
   gModelSel(t){G.model=t.value;G.auto=false;renderSide();},
   colorGen(t){S.colors.gen=t.value;S.colors.sheet=t.value==='sheet';UI.open.add('p3');renderSide();refresh();toast({base:'기준 사진 방식으로 바꿨어요. 기준 사진 1장을 먼저 만들고 확정하세요.',sheet:'시트 방식으로 바꿨어요. 문 색상 칸을 구글 1장으로 만들어요.',each:'한 칸씩 만드는 방식으로 바꿨어요.',comp:'실물 합성으로 바꿨어요. 먼저 기준 사진 후보(빈 문 + 실제 제품)를 만들어 모양을 확인하세요. 첫 화면·소개 사진도 실제 제품 사진으로 만들어요.'}[t.value]+' 이미 만든 칸은 그대로 남아요.',3600);},
-  colorMode(t){const k=setColorMode(t.value);UI.open.add('p3');renderSide();refresh();toast(t.value==='lite'?'5칸으로 바꿨어요.'+(k?' 사진이 있는 '+k+'칸은 남겼어요.':''):'10칸으로 바꿨어요. 새 칸은 비어 있어요.',2600);}
+  colorMode(t){const k=setColorMode(t.value);UI.open.add('p3');renderSide();refresh();toast(t.value==='lite'?'6칸으로 바꿨어요.'+(k?' 사진이 있는 '+k+'칸은 남겼어요.':''):'10칸으로 바꿨어요. 새 칸은 비어 있어요.',2600);}
 };
 side.addEventListener('change',e=>{
   const t=e.target,d=t.dataset;
